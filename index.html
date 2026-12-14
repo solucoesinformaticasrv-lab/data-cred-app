@@ -76,9 +76,10 @@
 
     .ajuda {
       display: none;
-      max-width: 320px;
+      max-width: 340px;
       font-size: 13px;
       color: #475569;
+      line-height: 1.45;
     }
 
     .ajuda a {
@@ -114,9 +115,9 @@
       <div class="spinner" id="spinner"></div>
       <p id="mensagem">Carregando o Data-Cred...</p>
       <div class="ajuda" id="ajuda">
-        Está demorando? Talvez seja preciso entrar na sua conta Google.
+        Está demorando ou deu erro de conta? Se você tiver várias contas Google no aparelho, abra direto para evitar conflito de sessão (/u/1).
         <br>
-        <a id="abrirDireto" href="#" target="_top">Abrir o Data-Cred</a>
+        <a id="abrirDireto" href="#" target="_top" rel="noopener">Abrir o Data-Cred</a>
       </div>
     </div>
 
@@ -129,8 +130,6 @@
   </main>
 
   <script>
-    // Link do app publicado no Google Apps Script (termina em /exec).
-    // Para trocar de versão do app, altere só esta linha.
     const APP_URL = "https://script.google.com/macros/s/AKfycbwRjRVVrLdBqpAsCbRiOgpi88Wlst9Vl1dfSGcTlRgLcBhMTjy-UWqt9reZnKgLvPcl2w/exec";
 
     const appFrame = document.getElementById("datacred");
@@ -149,16 +148,12 @@
       });
       appFrame.src = APP_URL;
 
-      // Se não carregar em 10 segundos, oferece abrir o app direto.
       setTimeout(function () {
         ajuda.style.display = "block";
-      }, 10000);
+      }, 8000);
     }
 
     // COMPARTILHAR COMPROVANTE
-    // Dentro do iframe o celular só compartilha "texto" (a imagem se perde).
-    // Por isso o Data-Cred manda a imagem para esta página, que compartilha
-    // a imagem de verdade. Só aceita mensagens vindas do Apps Script.
     window.addEventListener("message", function (event) {
       const dados = event.data || {};
       if (dados.tipo !== "datacred-compartilhar") return;
@@ -180,10 +175,6 @@
     });
 
     // ABRIR WHATSAPP
-    // O Data-Cred pede para esta página abrir o link do WhatsApp. Aberto daqui
-    // (e não de dentro do quadro do Apps Script) o Chrome atende todo toque e
-    // mostra a escolha entre WhatsApp e WhatsApp Business.
-    // Só aceita links de conversa do WhatsApp vindos do Apps Script.
     window.addEventListener("message", function (event) {
       const dados = event.data || {};
       if (dados.tipo !== "datacred-abrir-link") return;
